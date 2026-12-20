@@ -8,7 +8,7 @@
 
 ### 支持范围
 
-仅最新发布的版本获得修复支持。当前版本：`v2.0.0`。
+仅最新发布的版本获得修复支持。当前版本：`v2.0.1`。
 
 ### 报告问题
 
@@ -27,7 +27,7 @@
 
 ### Supported versions
 
-Fixes are provided for the latest released version only. Current version: `v2.0.0`.
+Fixes are provided for the latest released version only. Current version: `v2.0.1`.
 
 ### Reporting issues
 

@@ -4,6 +4,23 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。历史条目依据 Git 提交与 Release 记录整理。
 
+## [2.0.1]
+
+### 修复
+
+- 首页角标判定由子串匹配改为精确匹配 `^(广告|赞助商|sponsored)$` 并 `trim()`，避免 `Promo Clip`、`广告创意教程`、`sponsored content` 等普通视频被误隐藏。
+- 行为层增加广告 UI 校验：仅在 `ad-showing` 且存在广告专属 UI 或跳过按钮时才快进，避免正片缓冲/转场时被跳到结尾。
+- 收窄 CSS 隐藏范围：移除公告与声明横幅选择器，仅保留纯广告容器。
+- 修正脚本头部 `@version` 与启动日志为 `2.0.1`。
+
+### 新增
+
+- 多语言 README：日语、韩语、西班牙语、法语、德语、俄语、繁体中文。
+
+### 验证
+
+- 8 组角标判定样本（5 普通 + 3 广告）误屏蔽由 3 降为 0，漏判 0；`node --check` 通过。
+
 ## [Unreleased]
 
 ### 新增

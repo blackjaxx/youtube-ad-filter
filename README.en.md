@@ -1,6 +1,6 @@
 # YouTube Ad Filter · Study Sample Only
 
-简体中文 · [English](README.en.md)
+**Languages:** [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-TW.md)
 
 > **Disclaimer**: This project is a front-end engineering study sample, **for personal learning and research only. Please delete it after studying.** Do not use it long-term or for commercial purposes. Creators rely on platform ad revenue; if you value their work, please support them through official channels such as Premium.
 
@@ -116,7 +116,9 @@ youtube-ad-filter/
 ├── CHANGELOG.md / CHANGELOG.en.md
 ├── CONTRIBUTING.md               # Contributing guide and tag rules
 ├── LICENSE                       # MIT
-├── README.md / README.en.md
+├── README.md / README.en.md      # Chinese / English
+├── README.ja.md / README.ko.md / README.es.md / README.fr.md
+├── README.de.md / README.ru.md / README.zh-TW.md
 ├── SECURITY.md                   # Security reporting
 └── youtube-ad-filter.user.js     # Main script (self-contained, no dependencies)
 ```
@@ -125,7 +127,17 @@ youtube-ad-filter/
 
 ## Versioning and tags
 
-Current version: `v2.0.0` (matches `@version` in the script header). Tags follow `vMAJOR.MINOR.PATCH` (SemVer); pre-releases use `vX.Y.Z-rc.N`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Current version: `v2.0.1` (matches `@version` in the script header). This release fixes the over-blocking issue described below. Tags follow `vMAJOR.MINOR.PATCH` (SemVer); pre-releases use `vX.Y.Z-rc.N`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### What changed in v2.0.1
+
+In response to reports that content other than ads was being blocked, three minimal changes were made:
+
+1. **Stricter badge matching on the home feed**: `BADGE_RE` changed from substring matching to exact matching `^(广告|赞助商|sponsored)$`, with `trim()` on the text. Previously, ordinary video badges such as `Promo Clip`, `广告创意教程`, or `sponsored content` were misclassified as ads and hidden. Now only explicit ad badges trigger hiding.
+2. **Ad-UI guard in the behavior layer**: Fast-forward now runs only when `ad-showing` is present **and** the player exposes ad-specific UI (`.ytp-ad-player-overlay`, `.ytp-ad-text`, `.ytp-ad-message-container`, `.ytp-ad-progress`, or a skip button). This prevents a main video from being jumped to the end when the `ad-showing` class briefly appears during buffering or transitions.
+3. **Narrower CSS hiding scope**: Removed `ytd-banner-promo-renderer`, `ytd-statement-banner-renderer`, and `ytd-mealbar-promo-renderer` so announcements and statement banners are no longer hidden.
+
+Verification: replaying the script's own constants against 8 cases (5 ordinary-video badges + 3 real ads) reduced false positives from 3 to 0 with no false negatives; `node --check` passes.
 
 ## Contributing
 

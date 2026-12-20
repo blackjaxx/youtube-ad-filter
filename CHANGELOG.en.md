@@ -4,6 +4,23 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and version numbers follow [Semantic Versioning](https://semver.org/). Historical entries are compiled from Git commits and release notes.
 
+## [2.0.1]
+
+### Fixed
+
+- Stricter home-feed badge matching: exact `^(广告|赞助商|sponsored)$` with `trim()` instead of substring matching, so ordinary videos with `Promo Clip`, `广告创意教程`, or `sponsored content` badges are no longer hidden.
+- Ad-UI guard in the behavior layer: fast-forward runs only when `ad-showing` is present together with ad-specific UI or a skip button, preventing the main video from being jumped to the end during buffering or transitions.
+- Narrower CSS hiding scope: removed announcement and statement banner selectors, keeping only pure ad containers.
+- Updated `@version` header and startup log to `2.0.1`.
+
+### Added
+
+- Multilingual READMEs: Japanese, Korean, Spanish, French, German, Russian, and Traditional Chinese.
+
+### Verification
+
+- 8 badge cases (5 ordinary + 3 ads): false positives dropped from 3 to 0, no false negatives; `node --check` passes.
+
 ## [Unreleased]
 
 ### Added
