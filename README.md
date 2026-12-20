@@ -1,16 +1,26 @@
 # YouTube 广告过滤脚本 · 仅供学习研究用
 
-> **声明**：本项目是一个前端技术的学习示例，**仅供个人学习与研究使用，请于研究完成后自行删除**。请勿长期使用或用于商业用途。创作者的收入依赖平台广告分成，如认可内容价值，请通过官方渠道（如 Premium）支持创作者。
->
-> This project is a front-end engineering study sample, **for personal learning and research only. Please delete it after studying.**
+**语言 / Languages:** [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [繁體中文](README.zh-TW.md)
 
-一个基于 Tampermonkey 的用户脚本，以 YouTube 网页为样本，演示三种典型的页面内容处理技术在真实站点上的组合应用：
+> **声明**：本项目是一个前端技术的学习示例，**仅供个人学习与研究使用，请于研究完成后自行删除**。请勿长期使用或用于商业用途。创作者的收入依赖平台广告分成，如认可内容价值，请通过官方渠道（如 Premium）支持创作者。
+
+一个基于 Tampermonkey 的用户脚本，以 YouTube 网页为样本，演示数据层、样式层、行为层三类典型的前端页面处理技术，并附带对首页信息流的最小化示例处理。
+
+## 文档导航
+
+- [English README](README.en.md)
+- [变更日志](CHANGELOG.md) / [Changelog (English)](CHANGELOG.en.md)
+- [贡献指南与版本 Tag 规则](CONTRIBUTING.md)
+- [安全说明](SECURITY.md)
+
+## 技术要点
 
 | 层级 | 技术 | 示例中的作用 |
-|---|---|---|
+| --- | --- | --- |
 | 数据层 | `fetch` Hook + `Object.defineProperty` | 清理播放器响应中的广告位配置字段 |
 | 样式层 | CSS 选择器注入 | 隐藏页面上的纯广告容器 |
 | 行为层 | MutationObserver + DOM 事件模拟 | 识别贴片广告并快速结束它 |
+| 信息流 | 单格判定 + `display:none` | 仅处理首页第一张赞助商卡片 |
 
 ## 设计思路
 
@@ -83,13 +93,56 @@ const CONFIG = {
 
 安装后刷新 YouTube 即生效；控制台中可见 `[YT广告过滤]` 前缀的运行日志。
 
+## 兼容性与限制
+
+- 脚本声明 `@match https://www.youtube.com/*`，仅在 YouTube 域名下运行；`@grant none`，不申请额外浏览器权限。
+- 站点选择器与内部接口会随 YouTube 版本变化，失效时请先检查控制台日志，再考虑更新选择器。
+- 本项目是学习示例，不保证长期可用；请按顶部声明在研究完成后删除。
+
+## 故障排查
+
+遇到问题请先查看控制台中以 `[YT广告过滤]` 开头的日志，并通过 Issue 模板反馈环境信息（浏览器、Tampermonkey 版本、脚本版本）。
+
 ## 目录结构
 
 ```
-├── youtube-ad-filter.user.js   # 主脚本（自包含，无外部依赖）
-└── README.md
+youtube-ad-filter/
+├── .editorconfig                 # 编辑器与换行规范
+├── .gitattributes                # 行尾与文本属性
+├── .gitignore                    # 本地临时文件忽略规则
+├── .github/
+│   ├── ISSUE_TEMPLATE/           # Issue 表单模板
+│   └── PULL_REQUEST_TEMPLATE.md  # PR 模板
+├── CHANGELOG.md / CHANGELOG.en.md
+├── CONTRIBUTING.md               # 贡献指南与版本 Tag 规则
+├── LICENSE                       # MIT
+├── README.md / README.en.md      # 中文 / 英文
+├── README.ja.md / README.ko.md / README.es.md / README.fr.md
+├── README.de.md / README.ru.md / README.zh-TW.md
+├── SECURITY.md                   # 安全反馈
+└── youtube-ad-filter.user.js     # 主脚本（自包含，无外部依赖）
 ```
 
-## License
+> 脚本保留在仓库根目录，确保 raw 安装链接与拖入安装方式继续有效。
 
-[MIT](LICENSE)
+## 版本与 Tag
+
+当前版本：`v2.0.1`（与脚本头部 `@version` 一致）。该版本修复了误屏蔽问题，详见下方「v2.0.1 修复说明」。版本 tag 采用 `vMAJOR.MINOR.PATCH`（SemVer），预发布使用 `vX.Y.Z-rc.N`。完整规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+### v2.0.1 修复说明
+
+针对“除广告外还拦截了其他视频”的反馈，做了三处最小改动：
+
+1. **首页角标判定收紧**：`BADGE_RE` 从子串匹配改为精确匹配 `^(广告|赞助商|sponsored)$`，并对文本 `trim()`。原先 `Promo Clip`、`广告创意教程`、`sponsored content` 等普通视频角标会被误判为广告并隐藏；修复后只有明确广告角标才隐藏。
+2. **行为层增加广告 UI 校验**：仅在 `ad-showing` 且播放器存在广告专属 UI（`.ytp-ad-player-overlay` / `.ytp-ad-text` / `.ytp-ad-message-container` / `.ytp-ad-progress` 或跳过按钮）时才快进；避免正片缓冲/转场时 `ad-showing` 类短暂出现导致正片被跳到结尾。
+3. **CSS 隐藏范围收窄**：移除 `ytd-banner-promo-renderer`、`ytd-statement-banner-renderer`、`ytd-mealbar-promo-renderer`，避免隐藏公告、声明等非广告横幅。
+
+验证：用真实脚本中的常量复刻判定逻辑，8 组样本（5 组普通视频角标 + 3 组真实广告）由原先 3 组误屏蔽降为 0 组误屏蔽、0 组漏判；`node --check` 通过。
+
+## 贡献
+
+欢迎提交 Issue 与 Pull Request，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 许可证
+
+[MIT License](LICENSE) © 2026 blackjaxx。

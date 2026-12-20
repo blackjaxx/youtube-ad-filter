@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube 广告过滤助手
 // @namespace    https://github.com/blackjaxx
-// @version      2.0.0
-// @description  自动跳过视频贴片广告、关闭悬浮横幅广告；首页仅隐藏第一条“赞助商”推广卡片，其余推荐内容一律不碰。各功能可在脚本开头按需开关。
+// @version      2.0.1
+// @description  自动跳过视频贴片广告、关闭悬浮横幅广告；首页仅隐藏第一条明确的赞助商推广卡片，其余推荐内容一律不碰。各功能可在脚本开头按需开关。
 // @author       blackjaxx
 // @match        https://www.youtube.com/*
 // @run-at       document-start
@@ -82,12 +82,7 @@
 
       /* 播放器内部的悬浮/伴生广告元素 */
       ytd-companion-slot-renderer,
-      ytd-player-legacy-desktop-watch-ads-renderer,
-
-      /* Premium 试用 / 公告类横幅 */
-      ytd-banner-promo-renderer,
-      ytd-statement-banner-renderer,
-      ytd-mealbar-promo-renderer
+      ytd-player-legacy-desktop-watch-ads-renderer
 
       { display: none !important; }
     `);
@@ -114,7 +109,8 @@
     'ytd-carousel-ad-renderer',
     'ytm-promoted-video-renderer',
   ].join(',');
-  const BADGE_RE = /(赞助商|广告|sponsored|promo)/i;
+  // 精确匹配广告角标，避免 "promo"/"广告" 等子串误伤普通视频标题或徽章
+  const BADGE_RE = /^(广告|赞助商|sponsored)$/i;
 
   let firstCardDone = false; // 本页只处理一次，处理完就不再动任何东西
 
@@ -129,7 +125,7 @@
     const isAd =
       card.querySelector(FIRST_CARD_RENDERERS) ||
       [...card.querySelectorAll('.badge-shape-wiz__text, ytd-badge-supported-renderer')]
-        .some((b) => BADGE_RE.test(b.textContent || ''));
+        .some((b) => BADGE_RE.test((b.textContent || '').trim()));
 
     if (isAd) {
       // display:none 隐藏（不删节点，不影响虚拟列表），网格自动补位
@@ -166,7 +162,13 @@
       player.classList.contains('ad-showing') ||
       player.classList.contains('ad-interrupting');
 
-    if (adShowing) {
+    // 只有播放器出现广告专属 UI 时才认定为广告，避免 ad-showing 类在
+    // 正片缓冲/转场时短暂出现而误伤正片。
+    const hasAdUI =
+      player.querySelector('.ytp-ad-player-overlay, .ytp-ad-text, .ytp-ad-message-container, .ytp-ad-progress') ||
+      document.querySelector(SKIP_SELECTORS);
+
+    if (adShowing && hasAdUI) {
       const video = getVideo(player);
 
       if (!adState.active) {
@@ -222,7 +224,7 @@
     setInterval(tick, 800);
     // YouTube 是单页应用：监听内部页面切换（首页→视频→首页），重置第一条检查状态
     window.addEventListener('yt-navigate-finish', resetFirstCard, true);
-    log('已启动 v2.0.0');
+    log('已启动 v2.0.1');
   }
 
   if (document.readyState === 'loading') {

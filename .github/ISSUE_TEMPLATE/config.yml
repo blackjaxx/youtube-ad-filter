@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用说明 / README
+    url: https://github.com/blackjaxx/youtube-ad-filter/blob/main/README.md
+    about: 先查看安装方式与技术说明 / Check installation and technical details first
+  - name: 安全漏洞 / Security vulnerability
+    url: https://github.com/blackjaxx/youtube-ad-filter/security/advisories/new
+    about: 请私有报告，不要公开披露 / Report privately, do not disclose publicly
