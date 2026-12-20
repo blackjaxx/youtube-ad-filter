@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Editors and IDEs
+.idea/
+.vscode/
+
+# Local backups of the userscript
+youtube-ad-filter.user.js.bak
+youtube-ad-filter.user.js.*

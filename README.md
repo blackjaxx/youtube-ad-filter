@@ -1,16 +1,28 @@
 # YouTube 广告过滤脚本 · 仅供学习研究用
 
+[English](README.en.md) · 简体中文
+
 > **声明**：本项目是一个前端技术的学习示例，**仅供个人学习与研究使用，请于研究完成后自行删除**。请勿长期使用或用于商业用途。创作者的收入依赖平台广告分成，如认可内容价值，请通过官方渠道（如 Premium）支持创作者。
 >
 > This project is a front-end engineering study sample, **for personal learning and research only. Please delete it after studying.**
 
-一个基于 Tampermonkey 的用户脚本，以 YouTube 网页为样本，演示三种典型的页面内容处理技术在真实站点上的组合应用：
+一个基于 Tampermonkey 的用户脚本，以 YouTube 网页为样本，演示数据层、样式层、行为层三类典型的前端页面处理技术，并附带对首页信息流的最小化示例处理。
+
+## 文档导航
+
+- [English README](README.en.md)
+- [变更日志](CHANGELOG.md) / [Changelog (English)](CHANGELOG.en.md)
+- [贡献指南与版本 Tag 规则](CONTRIBUTING.md)
+- [安全说明](SECURITY.md)
+
+## 技术要点
 
 | 层级 | 技术 | 示例中的作用 |
-|---|---|---|
+| --- | --- | --- |
 | 数据层 | `fetch` Hook + `Object.defineProperty` | 清理播放器响应中的广告位配置字段 |
 | 样式层 | CSS 选择器注入 | 隐藏页面上的纯广告容器 |
 | 行为层 | MutationObserver + DOM 事件模拟 | 识别贴片广告并快速结束它 |
+| 信息流 | 单格判定 + `display:none` | 仅处理首页第一张赞助商卡片 |
 
 ## 设计思路
 
@@ -83,13 +95,44 @@ const CONFIG = {
 
 安装后刷新 YouTube 即生效；控制台中可见 `[YT广告过滤]` 前缀的运行日志。
 
+## 兼容性与限制
+
+- 脚本声明 `@match https://www.youtube.com/*`，仅在 YouTube 域名下运行；`@grant none`，不申请额外浏览器权限。
+- 站点选择器与内部接口会随 YouTube 版本变化，失效时请先检查控制台日志，再考虑更新选择器。
+- 本项目是学习示例，不保证长期可用；请按顶部声明在研究完成后删除。
+
+## 故障排查
+
+遇到问题请先查看控制台中以 `[YT广告过滤]` 开头的日志，并通过 Issue 模板反馈环境信息（浏览器、Tampermonkey 版本、脚本版本）。
+
 ## 目录结构
 
 ```
-├── youtube-ad-filter.user.js   # 主脚本（自包含，无外部依赖）
-└── README.md
+youtube-ad-filter/
+├── .editorconfig                 # 编辑器与换行规范
+├── .gitattributes                # 行尾与文本属性
+├── .gitignore                    # 本地临时文件忽略规则
+├── .github/
+│   ├── ISSUE_TEMPLATE/           # Issue 表单模板
+│   └── PULL_REQUEST_TEMPLATE.md  # PR 模板
+├── CHANGELOG.md / CHANGELOG.en.md
+├── CONTRIBUTING.md               # 贡献指南与版本 Tag 规则
+├── LICENSE                       # MIT
+├── README.md / README.en.md
+├── SECURITY.md                   # 安全反馈
+└── youtube-ad-filter.user.js     # 主脚本（自包含，无外部依赖）
 ```
 
-## License
+> 脚本保留在仓库根目录，确保 raw 安装链接与拖入安装方式继续有效。
 
-[MIT](LICENSE)
+## 版本与 Tag
+
+当前版本：`v2.0.0`（与脚本头部 `@version` 一致）。版本 tag 采用 `vMAJOR.MINOR.PATCH`（SemVer），预发布使用 `vX.Y.Z-rc.N`。完整规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 贡献
+
+欢迎提交 Issue 与 Pull Request，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 许可证
+
+[MIT License](LICENSE) © 2026 blackjaxx。

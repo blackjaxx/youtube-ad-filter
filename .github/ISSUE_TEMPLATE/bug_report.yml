@@ -1,0 +1,73 @@
+name: Bug 报告 / Bug report
+description: 报告脚本功能异常 / Report a script malfunction
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用中文或英文填写。本项目仅供学习研究，请先阅读[使用说明](https://github.com/blackjaxx/youtube-ad-filter/blob/main/README.md)。
+        Please fill this in either Chinese or English. This is a study sample; read the [README](https://github.com/blackjaxx/youtube-ad-filter/blob/main/README.en.md) first.
+
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本 / Browser and version
+      placeholder: "Chrome 130 / Edge 130 / Firefox 132"
+    validations:
+      required: true
+
+  - type: input
+    id: tampermonkey
+    attributes:
+      label: Tampermonkey 版本 / Tampermonkey version
+      placeholder: "5.3.3"
+    validations:
+      required: true
+
+  - type: input
+    id: script-version
+    attributes:
+      label: 脚本版本 / Script version
+      description: 脚本头部 @version 或版本 tag / @version header or tag
+      placeholder: "2.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述 / What happened
+      description: 哪一层功能失效？/ Which layer stopped working?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 控制台日志 / Console logs
+      description: 请提供以 [YT广告过滤] 开头的日志，并遮盖个人信息 / Include logs prefixed with [YT广告过滤] and redact personal information
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认 / Checklist
+      options:
+        - label: 我已阅读 README 与免责声明 / I have read the README and disclaimer
+          required: true
+        - label: 我已遮盖日志中的个人信息 / I have redacted personal information from logs
+          required: true

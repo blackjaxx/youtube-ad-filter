@@ -1,0 +1,39 @@
+name: 功能建议 / Feature request
+description: 提出改进建议 / Suggest an improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用中文或英文填写。请优先提出符合“最小干预”原则的建议。
+        Please fill this in either Chinese or English. Prefer suggestions that keep the minimal-intervention principle.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题 / Problem to solve
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议方案 / Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案 / Alternatives considered
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: compatibility
+    attributes:
+      label: 兼容性确认 / Compatibility
+      options:
+        - label: 建议不会收集用户数据或引入外部依赖 / This does not collect user data or add external dependencies
+          required: true
